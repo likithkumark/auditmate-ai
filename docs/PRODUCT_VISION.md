@@ -2,168 +2,70 @@
 
 ## Vision
 
-AuditMate AI is an AI-powered audit readiness and compliance assistant designed for small and medium businesses (SMBs).
+AuditMate AI helps small businesses prepare for compliance audits with AI.
 
-The platform helps organisations prepare for compliance audits by organising audit evidence, identifying compliance gaps, providing AI-powered recommendations, and tracking overall audit readiness from one central dashboard.
-
-Our vision is to simplify Governance, Risk, and Compliance (GRC) activities so that businesses without dedicated compliance teams can confidently prepare for audits and meet regulatory requirements.
+It organises audit evidence, finds compliance gaps, and provides clear recommendations from one dashboard.
 
 ---
 
-# Problem Statement
+## Problem
 
-Many small businesses struggle to prepare for compliance audits because their documents and evidence are scattered across emails, shared drives, cloud storage, spreadsheets, and local computers.
+Small businesses often manage audit documents using emails, spreadsheets, and shared folders.
 
-Common challenges include:
-
-- Missing audit evidence
-- Outdated policies and procedures
-- Difficulty tracking compliance status
-- Manual document collection
-- No visibility into audit readiness
-- Limited knowledge of compliance frameworks
-- Time-consuming audit preparation
-
-Most existing enterprise GRC platforms are expensive, complex, and designed for large organisations. Small businesses often rely on Excel spreadsheets and manual tracking, increasing the risk of errors and audit failures.
+This leads to:
+- Missing evidence
+- Outdated policies
+- Manual work
+- Poor audit visibility
 
 ---
 
-# Our Solution
+## Solution
 
-AuditMate AI provides one intelligent platform where organisations can manage their audit preparation activities.
+AuditMate AI simplifies audit preparation by helping users:
 
-The platform allows users to:
-
-- Create and manage audits
-- Upload compliance evidence
-- Store policies and supporting documents
-- Analyse documents using Artificial Intelligence
-- Detect missing controls and compliance gaps
-- Receive AI-powered recommendations
-- Monitor audit readiness through dashboards
-- Generate professional audit reports
-
-Instead of acting as a document repository, AuditMate AI works as an AI-powered compliance assistant that guides users throughout the audit preparation process.
+- Manage audits
+- Upload evidence
+- Analyse documents with AI
+- Detect compliance gaps
+- Generate audit reports
+- Track audit readiness
 
 ---
 
-# Target Users
+## Who It's For
 
-Primary Users:
-
-- Small businesses (20–200 employees)
+- Small businesses
 - Startups
-- Growing technology companies
-
-Business Users:
-
 - Compliance Managers
-- Information Security Officers
-- IT Administrators
+- IT Teams
 - Internal Auditors
-- Founders
-- Risk Managers
 
 ---
 
-# Business Value
+## Key Features
 
-AuditMate AI helps organisations:
-
-- Reduce audit preparation time
-- Improve compliance visibility
-- Centralise audit evidence
-- Detect missing documentation early
-- Reduce manual work
-- Improve audit confidence
-- Lower compliance costs
-
----
-
-# Key Features (MVP)
-
-Version 1 of AuditMate AI will include:
-
-- User Authentication
-- Dashboard
-- Audit Management
+- Secure Login
+- Audit Dashboard
 - Evidence Upload
 - AI Document Analysis
-- AI Compliance Recommendations
+- Compliance Gap Detection
 - Audit Readiness Score
 - Report Generation
 
 ---
 
-# Future Features
+## Tech Stack
 
-Future versions may include:
-
-- ISO 27001 Framework Library
-- DPDP Compliance Module
-- SOC 2 Support
-- Vendor Risk Management
-- Policy Management
-- Risk Register
-- AI Compliance Chat
-- AI Audit Simulator
-- Workflow Automation
-- Email Notifications
-- Multi-organisation Support
-- Role-Based Access Control (RBAC)
-
----
-
-# Technology Stack
-
-Frontend:
 - Bolt.new
-
-Backend:
 - Supabase
-
-Database:
-- PostgreSQL (Supabase)
-
-Authentication:
-- Supabase Auth
-
-Storage:
-- Supabase Storage
-
-Artificial Intelligence:
-- Google Gemini API
-
-Deployment:
+- Gemini AI
+- PostgreSQL
 - Vercel
-
-Version Control:
 - GitHub
 
 ---
 
-# Long-Term Goal
+## Goal
 
-Build an AI-powered SaaS platform that enables organisations to prepare for audits faster, reduce compliance effort, and improve audit readiness through intelligent automation.
-
-The long-term objective is to create an affordable AI GRC platform specifically designed for startups and small businesses that cannot invest in expensive enterprise compliance software.
-
----
-
-# Project Status
-
-Current Phase:
-Planning and Product Design
-
-Next Phase:
-UI/UX Design
-
-Upcoming Phases:
-
-1. Database Design
-2. Frontend Development
-3. Backend Development
-4. AI Integration
-5. Testing
-6. Deployment
-7. Public Launch
+Build an affordable AI-powered compliance platform that makes audit preparation faster, simpler, and more accessible for small businesses.
