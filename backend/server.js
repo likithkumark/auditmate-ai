@@ -6,6 +6,7 @@ const connectDB = require("./config/db");
 
 const auditRoutes = require("./routes/auditRoutes");
 const evidenceRoutes = require("./routes/evidenceRoutes");
+const riskRoutes = require("./routes/riskRoutes");
 
 
 const app = express();
@@ -24,6 +25,8 @@ app.use(express.json());
 app.use("/api/audits", auditRoutes);
 
 app.use("/api/evidence", evidenceRoutes);
+
+app.use("/api/risks", riskRoutes);
 
 
 
