@@ -18,7 +18,7 @@ function Evidence() {
 
 
 
-  // Fetch evidence from backend
+  // Fetch evidence
   const fetchEvidence = async () => {
 
     try {
@@ -27,15 +27,17 @@ function Evidence() {
         "http://localhost:5000/api/evidence"
       );
 
+
       console.log(
-        "Evidence from database:",
+        "Evidence:",
         response.data
       );
+
 
       setFiles(response.data);
 
 
-    } catch (error) {
+    } catch(error) {
 
       console.log(
         "Fetch error:",
@@ -45,6 +47,7 @@ function Evidence() {
     }
 
   };
+
 
 
 
@@ -58,8 +61,12 @@ function Evidence() {
 
 
 
-  // Upload evidence
-  const handleUpload = async (uploadedFiles) => {
+
+  // Upload evidence with auditId
+  const handleUpload = async (
+    uploadedFiles,
+    auditId
+  ) => {
 
 
     console.log(
@@ -68,7 +75,15 @@ function Evidence() {
     );
 
 
+    console.log(
+      "Selected Audit:",
+      auditId
+    );
+
+
+
     try {
+
 
       setLoading(true);
 
@@ -76,27 +91,41 @@ function Evidence() {
 
 
 
-      for (const file of uploadedFiles) {
+      for(const file of uploadedFiles) {
+
 
 
         const evidenceData = {
 
+
+          auditId: auditId,
+
+
           fileName: file.name,
 
-          fileType: file.type || "Unknown",
 
-          uploadedBy: "Admin",
+          fileType:
+            file.type || "Unknown",
 
-          category: "Uploaded",
 
-          status: "Pending"
+          uploadedBy:
+            "Admin",
+
+
+          category:
+            "Uploaded",
+
+
+          status:
+            "Pending"
+
 
         };
 
 
 
         console.log(
-          "Sending data:",
+          "Sending:",
           evidenceData
         );
 
@@ -111,8 +140,9 @@ function Evidence() {
         );
 
 
+
         console.log(
-          "Upload response:",
+          "Saved:",
           response.data
         );
 
@@ -121,27 +151,37 @@ function Evidence() {
 
 
 
+
       setMessage(
         "Evidence uploaded successfully"
       );
+
 
 
       await fetchEvidence();
 
 
 
-    } catch (error) {
+
+    } catch(error) {
+
 
 
       console.log(
+
         "Upload error:",
-        error.response?.data || error.message
+
+        error.response?.data ||
+        error.message
+
       );
+
 
 
       setMessage(
         "Upload failed"
       );
+
 
 
     } finally {
@@ -154,6 +194,8 @@ function Evidence() {
 
 
   };
+
+
 
 
 
@@ -172,12 +214,14 @@ function Evidence() {
 
 
 
+
   const pendingFiles = files.filter(
 
     (file)=>
       file.status === "Pending"
 
   ).length;
+
 
 
 
@@ -192,21 +236,29 @@ function Evidence() {
 
 
 
+
+
   const filteredFiles = files.filter(
 
     (file)=>
 
       file.fileName
       ?.toLowerCase()
-      .includes(search.toLowerCase())
+      .includes(
+        search.toLowerCase()
+      )
 
       ||
 
       file.category
       ?.toLowerCase()
-      .includes(search.toLowerCase())
+      .includes(
+        search.toLowerCase()
+      )
 
   );
+
+
 
 
 
@@ -218,6 +270,7 @@ function Evidence() {
 
 
       <Sidebar />
+
 
 
       <div className="dashboard-main">
@@ -237,9 +290,13 @@ function Evidence() {
 
 
 
+
           <FileUpload
+
             onUpload={handleUpload}
+
           />
+
 
 
 
@@ -253,7 +310,6 @@ function Evidence() {
 
             )
           }
-
 
 
 
@@ -273,7 +329,9 @@ function Evidence() {
 
 
 
+
           <div className="stats-grid">
+
 
 
             <div className="stat-card">
@@ -298,7 +356,11 @@ function Evidence() {
                 Verified
               </h3>
 
-              <h1 style={{color:"#10b981"}}>
+              <h1
+                style={{
+                  color:"#10b981"
+                }}
+              >
 
                 {verifiedFiles}
 
@@ -316,7 +378,11 @@ function Evidence() {
                 Pending
               </h3>
 
-              <h1 style={{color:"#f59e0b"}}>
+              <h1
+                style={{
+                  color:"#f59e0b"
+                }}
+              >
 
                 {pendingFiles}
 
@@ -334,7 +400,11 @@ function Evidence() {
                 Rejected
               </h3>
 
-              <h1 style={{color:"#ef4444"}}>
+              <h1
+                style={{
+                  color:"#ef4444"
+                }}
+              >
 
                 {rejectedFiles}
 
@@ -345,6 +415,7 @@ function Evidence() {
 
 
           </div>
+
 
 
 
@@ -379,6 +450,8 @@ function Evidence() {
 
 
 
+
+
           <table className="evidence-table">
 
 
@@ -394,6 +467,8 @@ function Evidence() {
 
                 <th>Status</th>
 
+                <th>Audit</th>
+
               </tr>
 
 
@@ -402,18 +477,19 @@ function Evidence() {
 
 
 
+
+
             <tbody>
 
 
             {
-
               filteredFiles.length === 0 ? (
 
 
                 <tr>
 
                   <td
-                    colSpan="4"
+                    colSpan="5"
                     style={{
                       textAlign:"center",
                       padding:"25px"
@@ -426,6 +502,7 @@ function Evidence() {
 
 
                 </tr>
+
 
 
               ) : (
@@ -444,9 +521,11 @@ function Evidence() {
                       </td>
 
 
+
                       <td>
                         {file.fileName}
                       </td>
+
 
 
                       <td>
@@ -468,6 +547,18 @@ function Evidence() {
                       </td>
 
 
+
+                      <td>
+
+                        {
+                          file.auditId?.name ||
+                          "Not Linked"
+                        }
+
+                      </td>
+
+
+
                     </tr>
 
 
@@ -485,6 +576,8 @@ function Evidence() {
 
 
           </table>
+
+
 
 
 
