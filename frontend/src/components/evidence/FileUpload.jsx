@@ -4,44 +4,110 @@ import axios from "axios";
 
 function FileUpload({ onUpload }) {
 
+
   const fileInputRef = useRef(null);
+
 
 
   const [audits, setAudits] = useState([]);
 
+  const [controls, setControls] = useState([]);
+
+
+
   const [selectedAudit, setSelectedAudit] = useState("");
+
+  const [selectedControl, setSelectedControl] = useState("");
+
+
 
   const [selectedFiles, setSelectedFiles] = useState([]);
 
 
 
-  // Fetch audits
+
+
+
+
+
+  // Load audits and controls
+
   useEffect(() => {
 
-    const fetchAudits = async () => {
+
+    const fetchData = async () => {
+
 
       try {
 
-        const response = await axios.get(
+
+        const auditResponse = await axios.get(
+
           "http://localhost:5000/api/audits"
+
         );
 
-        setAudits(response.data);
+
+        setAudits(
+
+          auditResponse.data
+
+        );
 
 
-      } catch (error) {
+
+
+
+        const controlResponse = await axios.get(
+
+          "http://localhost:5000/api/controls"
+
+        );
+
+
 
         console.log(
-          "Audit fetch error:",
-          error.message
+
+          "Controls loaded:",
+
+          controlResponse.data
+
         );
 
+
+
+        setControls(
+
+          controlResponse.data
+
+        );
+
+
+
+
+      } catch(error) {
+
+
+
+        console.log(
+
+          "Data loading error:",
+
+          error.message
+
+        );
+
+
       }
+
 
     };
 
 
-    fetchAudits();
+
+    fetchData();
+
+
 
   }, []);
 
@@ -49,11 +115,21 @@ function FileUpload({ onUpload }) {
 
 
 
+
+
+
+
   const handleClick = () => {
+
 
     fileInputRef.current.click();
 
+
   };
+
+
+
+
 
 
 
@@ -61,18 +137,24 @@ function FileUpload({ onUpload }) {
 
   const handleFileChange = (event) => {
 
+
     const files = Array.from(
+
       event.target.files
+
     );
 
 
-    if(files.length > 0){
 
-      setSelectedFiles(files);
+    setSelectedFiles(files);
 
-    }
+
 
   };
+
+
+
+
 
 
 
@@ -81,35 +163,87 @@ function FileUpload({ onUpload }) {
   const handleUploadClick = () => {
 
 
+
     if(!selectedAudit){
 
-      alert("Please select an audit first");
+
+      alert(
+
+        "Please select an audit"
+
+      );
+
 
       return;
 
+
     }
+
+
+
+
+    if(!selectedControl){
+
+
+      alert(
+
+        "Please select a control"
+
+      );
+
+
+      return;
+
+
+    }
+
+
 
 
     if(selectedFiles.length === 0){
 
-      alert("Please select files");
+
+      alert(
+
+        "Please select files"
+
+      );
+
 
       return;
+
 
     }
 
 
 
+
+
+
+
     onUpload(
+
       selectedFiles,
-      selectedAudit
+
+      selectedAudit,
+
+      selectedControl
+
     );
 
 
 
-    setSelectedFiles([]);
+
+
+
 
     setSelectedAudit("");
+
+    setSelectedControl("");
+
+    setSelectedFiles([]);
+
+
 
   };
 
@@ -117,72 +251,115 @@ function FileUpload({ onUpload }) {
 
 
 
+
+
+
+
   return (
+
+
 
     <div className="upload-area">
 
 
+
+
+
+
       <h3>
+
         📤 Upload Audit Evidence
+
       </h3>
 
 
 
+
+
       <p>
-        Select audit and upload evidence
+
+        Link evidence with Audit and Control
+
         <br />
+
         PDF, DOCX, XLSX, PNG, JPG
+
       </p>
 
 
 
 
 
+
+
+
+
+      {/* Audit Dropdown */}
+
+
+
       <select
+
 
         value={selectedAudit}
 
-        onChange={
-          (e)=>
+
+        onChange={(e)=>
+
           setSelectedAudit(e.target.value)
+
         }
 
+
+
         style={{
+
           padding:"10px",
+
           marginBottom:"15px",
+
           width:"80%",
+
           borderRadius:"8px"
+
         }}
+
+
 
       >
 
 
+
         <option value="">
+
           Select Audit
+
         </option>
 
 
 
+
         {
-          audits.map(
 
-            (audit)=>(
+          audits.map((audit)=>(
 
-              <option
 
-                key={audit._id}
+            <option
 
-                value={audit._id}
+              key={audit._id}
 
-              >
+              value={audit._id}
 
-                {audit.name}
+            >
 
-              </option>
+              {audit.name}
 
-            )
+            </option>
 
-          )
+
+
+          ))
+
         }
 
 
@@ -194,15 +371,117 @@ function FileUpload({ onUpload }) {
 
 
 
+
+
+
+      {/* Control Dropdown */}
+
+
+
+      <select
+
+
+        value={selectedControl}
+
+
+        onChange={(e)=>
+
+          setSelectedControl(e.target.value)
+
+        }
+
+
+
+        style={{
+
+
+          padding:"10px",
+
+
+          marginBottom:"15px",
+
+
+          width:"80%",
+
+
+          borderRadius:"8px"
+
+
+        }}
+
+
+
+      >
+
+
+
+        <option value="">
+
+          Select Control
+
+        </option>
+
+
+
+
+
+
+        {
+
+          controls.map((control)=>(
+
+
+            <option
+
+              key={control._id}
+
+              value={control._id}
+
+            >
+
+              {control.controlId}
+
+              {" - "}
+
+              {control.controlName}
+
+
+            </option>
+
+
+
+          ))
+
+        }
+
+
+
+      </select>
+
+
+
+
+
+
+
+
+
       <br />
+
+
+
+
 
 
 
       <button
 
+
         className="upload-btn"
 
+
         onClick={handleClick}
+
 
       >
 
@@ -213,17 +492,26 @@ function FileUpload({ onUpload }) {
 
 
 
+
+
+
       <input
+
 
         ref={fileInputRef}
 
+
         type="file"
+
 
         hidden
 
+
         multiple
 
+
         onChange={handleFileChange}
+
 
       />
 
@@ -231,8 +519,14 @@ function FileUpload({ onUpload }) {
 
 
 
+
+
       {
-        selectedFiles.length > 0 && (
+
+        selectedFiles.length > 0 &&
+
+
+        (
 
           <p>
 
@@ -241,7 +535,11 @@ function FileUpload({ onUpload }) {
           </p>
 
         )
+
       }
+
+
+
 
 
 
@@ -250,13 +548,21 @@ function FileUpload({ onUpload }) {
 
       <button
 
+
         className="upload-btn"
+
 
         onClick={handleUploadClick}
 
+
+
         style={{
+
           marginTop:"10px"
+
         }}
+
+
 
       >
 
@@ -266,11 +572,20 @@ function FileUpload({ onUpload }) {
 
 
 
+
+
+
+
     </div>
+
+
 
   );
 
+
+
 }
+
 
 
 export default FileUpload;

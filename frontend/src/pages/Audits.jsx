@@ -3,12 +3,19 @@ import axios from "axios";
 
 import Sidebar from "../components/layout/Sidebar";
 import Topbar from "../components/layout/Topbar";
+
 import CreateAuditModal from "../components/audits/CreateAuditModal";
+import EditAuditModal from "../components/audits/EditAuditModal";
 
 
 function Audits() {
 
+
   const [showModal, setShowModal] = useState(false);
+
+  const [showEditModal, setShowEditModal] = useState(false);
+
+  const [selectedAudit, setSelectedAudit] = useState(null);
 
   const [search, setSearch] = useState("");
 
@@ -16,34 +23,58 @@ function Audits() {
 
 
 
-  // Fetch audits from backend
+
+
+
+
+
+  // Fetch audits
+
   const fetchAudits = async () => {
+
 
     try {
 
+
       const response = await axios.get(
+
         "http://localhost:5000/api/audits"
+
       );
+
 
       setAudits(response.data);
 
-    } catch (error) {
+
+
+    } catch(error) {
+
 
       console.log(
+
         "Error fetching audits:",
+
         error.message
+
       );
 
+
     }
+
 
   };
 
 
 
-  // Load audits when page opens
-  useEffect(() => {
+
+
+
+
+  useEffect(()=>{
+
 
     fetchAudits();
+
 
   }, []);
 
@@ -51,46 +82,73 @@ function Audits() {
 
 
 
-  // Save audit to MongoDB
+
+
+
+
+  // Create Audit
+
   const handleSaveAudit = async (audit) => {
+
 
     try {
 
+
       const newAudit = {
+
 
         ...audit,
 
+
         progress:
+
           audit.status === "Completed"
-            ? 100
-            : audit.status === "In Progress"
-            ? 50
-            : 0
+
+          ? 100
+
+          : audit.status === "In Progress"
+
+          ? 50
+
+          : 0
+
 
       };
 
 
+
+
       await axios.post(
+
         "http://localhost:5000/api/audits",
+
         newAudit
+
       );
 
 
-      // Reload data
+
       fetchAudits();
 
 
       setShowModal(false);
 
 
-    } catch (error) {
+
+    } catch(error) {
+
 
       console.log(
+
         "Error saving audit:",
+
         error.message
+
       );
 
+
     }
+
 
   };
 
@@ -98,24 +156,90 @@ function Audits() {
 
 
 
+
+
+
+
+  // Open edit modal
+
+  const handleEditAudit = (audit) => {
+
+
+    setSelectedAudit(audit);
+
+    setShowEditModal(true);
+
+
+  };
+
+
+
+
+
+
+
+
+
+  // Update audit in table
+
+  const handleUpdateAudit = (updatedAudit) => {
+
+
+    setAudits((prev)=>
+
+      prev.map((audit)=>
+
+        audit._id === updatedAudit._id
+
+        ? updatedAudit
+
+        : audit
+
+      )
+
+    );
+
+
+  };
+
+
+
+
+
+
+
+
+
   const filteredAudits = audits.filter(
-    (audit) =>
+
+    (audit)=>
 
       audit.name
-        ?.toLowerCase()
-        .includes(search.toLowerCase())
+
+      ?.toLowerCase()
+
+      .includes(search.toLowerCase())
+
 
       ||
+
 
       audit.framework
-        ?.toLowerCase()
-        .includes(search.toLowerCase())
+
+      ?.toLowerCase()
+
+      .includes(search.toLowerCase())
+
 
       ||
 
+
       audit.auditor
-        ?.toLowerCase()
-        .includes(search.toLowerCase())
+
+      ?.toLowerCase()
+
+      .includes(search.toLowerCase())
+
 
   );
 
@@ -123,12 +247,18 @@ function Audits() {
 
 
 
+
+
+
+
   return (
+
 
     <div className="dashboard-layout">
 
 
       <Sidebar />
+
 
 
       <div className="dashboard-main">
@@ -141,13 +271,23 @@ function Audits() {
         <main className="dashboard-home">
 
 
+
           <h2>
+
             Audit Management
+
           </h2>
 
 
 
+
+
+
+
+
+
           <div className="stats-grid">
+
 
 
             <div className="stat-card">
@@ -164,46 +304,74 @@ function Audits() {
 
 
 
+
+
+
+
             <div className="stat-card">
 
               <h3>
                 Completed
               </h3>
 
-              <h1 style={{color:"#10b981"}}>
+
+              <h1 style={{
+                color:"#10b981"
+              }}>
+
 
                 {
                   audits.filter(
+
                     (a)=>
-                    a.status==="Completed"
+
+                    a.status === "Completed"
+
                   ).length
                 }
 
+
               </h1>
+
 
             </div>
 
 
 
 
+
+
+
             <div className="stat-card">
+
 
               <h3>
                 In Progress
               </h3>
 
-              <h1 style={{color:"#2563eb"}}>
+
+              <h1 style={{
+                color:"#2563eb"
+              }}>
+
 
                 {
                   audits.filter(
+
                     (a)=>
-                    a.status==="In Progress"
+
+                    a.status === "In Progress"
+
                   ).length
                 }
 
+
               </h1>
 
+
             </div>
+
+
 
 
 
@@ -211,22 +379,33 @@ function Audits() {
 
             <div className="stat-card">
 
+
               <h3>
                 Planned
               </h3>
 
-              <h1 style={{color:"#f59e0b"}}>
+
+              <h1 style={{
+                color:"#f59e0b"
+              }}>
+
 
                 {
                   audits.filter(
+
                     (a)=>
-                    a.status==="Planned"
+
+                    a.status === "Planned"
+
                   ).length
                 }
 
+
               </h1>
 
+
             </div>
+
 
 
           </div>
@@ -235,40 +414,57 @@ function Audits() {
 
 
 
+
+
+
+
           <div className="evidence-toolbar">
+
 
 
             <input
 
+
               type="text"
+
 
               className="evidence-search"
 
+
               placeholder="Search audits..."
+
 
               value={search}
 
-              onChange={
-                (e)=>
+
+              onChange={(e)=>
+
                 setSearch(e.target.value)
+
               }
+
 
             />
 
 
 
 
+
+
+
             <button
+
 
               className="upload-btn"
 
-              onClick={
-                ()=>setShowModal(true)
-              }
+
+              onClick={()=>setShowModal(true)}
+
 
             >
 
               + Create Audit
+
 
             </button>
 
@@ -280,31 +476,67 @@ function Audits() {
 
 
 
+
+
+
+
           <table className="evidence-table">
 
 
             <thead>
 
+
               <tr>
 
-                <th>ID</th>
 
-                <th>Audit Name</th>
+                <th>
+                  ID
+                </th>
 
-                <th>Framework</th>
 
-                <th>Auditor</th>
+                <th>
+                  Audit Name
+                </th>
 
-                <th>Due Date</th>
 
-                <th>Status</th>
+                <th>
+                  Framework
+                </th>
 
-                <th>Progress</th>
+
+                <th>
+                  Auditor
+                </th>
+
+
+                <th>
+                  Due Date
+                </th>
+
+
+                <th>
+                  Status
+                </th>
+
+
+                <th>
+                  Progress
+                </th>
+
+
+                <th>
+                  Actions
+                </th>
 
 
               </tr>
 
+
             </thead>
+
+
+
+
 
 
 
@@ -313,63 +545,101 @@ function Audits() {
             <tbody>
 
 
-              {
-
-                filteredAudits.map(
-
-                  (audit)=>(
+            {
 
 
-                    <tr key={audit._id}>
+              filteredAudits.map((audit)=>(
 
 
-                      <td>
-                        {audit._id}
-                      </td>
+                <tr key={audit._id}>
 
 
-                      <td>
-                        {audit.name}
-                      </td>
+                  <td>
+                    {audit._id}
+                  </td>
 
 
-                      <td>
-                        {audit.framework}
-                      </td>
+                  <td>
+                    {audit.name}
+                  </td>
 
 
-                      <td>
-                        {audit.auditor}
-                      </td>
+                  <td>
+                    {audit.framework}
+                  </td>
 
 
-                      <td>
-                        {
-                          new Date(
-                            audit.dueDate
-                          ).toLocaleDateString()
-                        }
-                      </td>
+                  <td>
+                    {audit.auditor}
+                  </td>
 
 
-                      <td>
-                        {audit.status}
-                      </td>
+                  <td>
+
+                    {
+                      new Date(
+                        audit.dueDate
+                      ).toLocaleDateString()
+                    }
+
+                  </td>
 
 
-                      <td>
-                        {audit.progress}%
-                      </td>
+                  <td>
+
+                    <span className={`status ${
+                      audit.status
+                      .toLowerCase()
+                      .replace(" ","-")
+                    }`}>
+
+                      {audit.status}
+
+                    </span>
+
+                  </td>
 
 
-                    </tr>
+                  <td>
+                    {audit.progress || 0}%
+                  </td>
 
 
-                  )
 
-                )
 
-              }
+
+                  <td>
+
+
+                    <button
+
+
+                      className="control-edit-btn"
+
+
+                      onClick={()=>handleEditAudit(audit)}
+
+
+                    >
+
+                      ✏ Edit
+
+
+                    </button>
+
+
+
+                  </td>
+
+
+
+                </tr>
+
+
+              ))
+
+
+            }
 
 
             </tbody>
@@ -381,31 +651,69 @@ function Audits() {
 
 
 
+
+
+
+
           <CreateAuditModal
+
 
             isOpen={showModal}
 
-            onClose={
-              ()=>setShowModal(false)
-            }
+
+            onClose={()=>setShowModal(false)}
+
 
             onSave={handleSaveAudit}
 
+
           />
+
+
+
+
+
+
+
+
+
+          <EditAuditModal
+
+
+            isOpen={showEditModal}
+
+
+            onClose={()=>setShowEditModal(false)}
+
+
+            audit={selectedAudit}
+
+
+            onUpdate={handleUpdateAudit}
+
+
+          />
+
+
 
 
 
         </main>
 
 
+
       </div>
+
 
 
     </div>
 
+
   );
 
+
 }
+
 
 
 export default Audits;

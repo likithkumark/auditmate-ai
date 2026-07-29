@@ -9,12 +9,15 @@ import {
   FaCog,
   FaShieldAlt,
   FaExclamationTriangle,
+  FaTasks,
 } from "react-icons/fa";
 
 
 function Sidebar() {
 
+
   const menuItems = [
+
 
     {
       name: "Dashboard",
@@ -22,11 +25,13 @@ function Sidebar() {
       path: "/dashboard",
     },
 
+
     {
       name: "Audits",
       icon: <FaClipboardList />,
       path: "/audits",
     },
+
 
     {
       name: "Evidence",
@@ -34,11 +39,20 @@ function Sidebar() {
       path: "/evidence",
     },
 
+
     {
       name: "Risks",
       icon: <FaExclamationTriangle />,
       path: "/risks",
     },
+
+
+    {
+      name: "Controls",
+      icon: <FaTasks />,
+      path: "/controls",
+    },
+
 
     {
       name: "AI Analysis",
@@ -46,11 +60,13 @@ function Sidebar() {
       path: "/ai-analysis",
     },
 
+
     {
       name: "Reports",
       icon: <FaChartBar />,
       path: "/reports",
     },
+
 
     {
       name: "Settings",
@@ -58,7 +74,9 @@ function Sidebar() {
       path: "/settings",
     },
 
+
   ];
+
 
 
 
@@ -69,6 +87,7 @@ function Sidebar() {
 
       <div className="sidebar-logo">
 
+
         <FaShieldAlt size={34} />
 
 
@@ -78,9 +97,11 @@ function Sidebar() {
             AuditMate AI
           </h2>
 
+
           <small>
             Compliance Platform
           </small>
+
 
         </div>
 
@@ -142,9 +163,11 @@ function Sidebar() {
 
       <div className="sidebar-footer">
 
+
         <p>
           Version 1.0
         </p>
+
 
         <small>
           © 2026 AuditMate AI
