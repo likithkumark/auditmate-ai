@@ -1,6 +1,6 @@
 # AuditMate AI
 
-[**Try the audit readiness demo →**](https://pchackmetry.github.io/pchackmetry/#audit) · [Frontend](frontend/) · [Backend](backend/) · [Documentation](docs/)
+[**Try the audit readiness demo →**](https://likithkumark.github.io/likithkumark/#audit) · [Frontend](frontend/) · [Backend](backend/) · [Documentation](docs/)
 
 AuditMate AI helps small businesses organize audit controls and evidence. The browser demo focuses on one decision a reviewer makes before sign-off. Which controls still need supporting records?
 
@@ -14,4 +14,4 @@ Coverage measures implementation status only. A reviewer still needs to validate
 
 ## Demo scope
 
-This [standalone prototype](https://github.com/pchackmetry/pchackmetry/blob/main/docs/index.html) uses in-memory sample records. It runs independently of the React frontend, backend and any AI service. It does not upload evidence or persist changes.
+This [standalone prototype](https://github.com/likithkumark/likithkumark/blob/main/docs/index.html) uses in-memory sample records. It runs independently of the React frontend, backend and any AI service. It does not upload evidence or persist changes.
